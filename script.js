@@ -1,4 +1,4 @@
-// تصفية القوائم حسب التبويب (التراويح/القيام، الفجر/المغرب/العشاء)
+// تصفية تلاوات رمضان (التراويح / القيام)
 document.querySelectorAll('.tabs[data-group]').forEach(tabs => {
   const list = document.querySelector(`[data-list="${tabs.dataset.group}"]`);
   tabs.querySelectorAll('.tab').forEach(tab => {
@@ -13,45 +13,38 @@ document.querySelectorAll('.tabs[data-group]').forEach(tabs => {
   });
 });
 
-// مشغّل تجريبي: يعرض المقطع في الشريط السفلي (تُربط ملفات الصوت لاحقًا)
+// مشغّل تجريبي (تُربط ملفات الصوت لاحقًا)
 const player = document.getElementById('player');
 const title = document.getElementById('player-title');
 const sub = document.getElementById('player-sub');
 const progress = document.getElementById('player-progress');
 const toggle = document.getElementById('player-toggle');
+const ICON_PAUSE = '<svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>';
+const ICON_PLAY = '<svg viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z"/></svg>';
 let timer = null, pct = 0, playing = false;
 
-function tick() {
-  pct = (pct + 0.5) % 100;
-  progress.style.width = pct + '%';
-}
+const tick = () => { pct = (pct + 0.5) % 100; progress.style.width = pct + '%'; };
+const start = () => { clearInterval(timer); timer = setInterval(tick, 500); };
 
-document.querySelectorAll('.track .play, .card .play, .mini .play').forEach(btn => {
+document.querySelectorAll('.row .play').forEach(btn => {
   btn.addEventListener('click', () => {
-    const item = btn.closest('.track, .card, .mini');
-    document.querySelectorAll('.playing').forEach(el => el.classList.remove('playing'));
-    item.classList.add('playing');
-    const t = item.dataset.title || item.querySelector('strong').textContent;
-    const s = item.dataset.sub || item.querySelector('.info span, .prayer')?.textContent || '';
-    title.textContent = t;
-    sub.textContent = s;
+    const row = btn.closest('.row');
+    document.querySelectorAll('.row.playing').forEach(el => el.classList.remove('playing'));
+    row.classList.add('playing');
+    title.textContent = row.dataset.title || row.querySelector('strong').textContent;
+    sub.textContent = row.dataset.sub || row.querySelector('.info span').textContent;
     player.hidden = false;
-    pct = 0;
-    playing = true;
-    toggle.textContent = '❚❚';
-    clearInterval(timer);
-    timer = setInterval(tick, 500);
+    pct = 0; playing = true; toggle.innerHTML = ICON_PAUSE; start();
   });
 });
 
 toggle.addEventListener('click', () => {
   playing = !playing;
-  toggle.textContent = playing ? '❚❚' : '▶';
-  clearInterval(timer);
-  if (playing) timer = setInterval(tick, 500);
+  toggle.innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
+  playing ? start() : clearInterval(timer);
 });
 
-// تمييز القسم الحالي في شريط التنقّل السفلي
+// تمييز القسم الحالي في تنقّل الجوال
 const navLinks = document.querySelectorAll('.bottom-nav a');
 const observer = new IntersectionObserver(entries => {
   entries.forEach(e => {
