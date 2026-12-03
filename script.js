@@ -1,10 +1,10 @@
-// تصفية تلاوات رمضان (التراويح / القيام)
+// ===== تصفية تلاوات الفروض =====
 document.querySelectorAll('.tabs[data-group]').forEach(tabs => {
   const list = document.querySelector(`[data-list="${tabs.dataset.group}"]`);
   tabs.querySelectorAll('.tab').forEach(tab => {
     tab.addEventListener('click', () => {
-      tabs.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
+      tabs.querySelectorAll('.tab').forEach(t => t.classList.remove('on'));
+      tab.classList.add('on');
       const f = tab.dataset.filter;
       list.querySelectorAll('[data-type]').forEach(item => {
         item.style.display = f === 'all' || item.dataset.type === f ? '' : 'none';
@@ -13,43 +13,55 @@ document.querySelectorAll('.tabs[data-group]').forEach(tabs => {
   });
 });
 
-// مشغّل تجريبي (تُربط ملفات الصوت لاحقًا)
-const player = document.getElementById('player');
-const title = document.getElementById('player-title');
-const sub = document.getElementById('player-sub');
-const progress = document.getElementById('player-progress');
-const toggle = document.getElementById('player-toggle');
-const ICON_PAUSE = '<svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg>';
-const ICON_PLAY = '<svg viewBox="0 0 24 24"><path d="M9 7l8 5-8 5z"/></svg>';
+// ===== مشغّل تجريبي (تُربط ملفات الصوت لاحقًا) =====
+const $ = id => document.getElementById(id);
+const mini = $('mini'), wave = $('wave'), disc = $('disc'), mainPlay = $('main-play');
+const PLAY = '<path d="M8 6l10 6-10 6z"/>';
+const PAUSE = '<path d="M8 5h3v14H8zM13 5h3v14h-3z"/>';
 let timer = null, pct = 0, playing = false;
 
-const tick = () => { pct = (pct + 0.5) % 100; progress.style.width = pct + '%'; };
-const start = () => { clearInterval(timer); timer = setInterval(tick, 500); };
+function render() {
+  wave.classList.toggle('on', playing);
+  mainPlay.querySelector('svg').innerHTML = playing ? PAUSE : PLAY;
+  $('mini-toggle').textContent = playing ? '❚❚' : '▶';
+}
+function tick() {
+  pct = (pct + 0.4) % 100;
+  $('mini-progress').style.width = pct + '%';
+  disc.style.setProperty('--p', pct);
+}
+function setPlaying(on) {
+  playing = on;
+  clearInterval(timer);
+  if (on) timer = setInterval(tick, 400);
+  render();
+}
+function load(title, sub) {
+  $('now-title').textContent = $('mini-title').textContent = title;
+  $('now-sub').textContent = $('mini-sub').textContent = sub;
+  mini.hidden = false;
+  pct = 0;
+  setPlaying(true);
+}
 
-document.querySelectorAll('.row .play').forEach(btn => {
-  btn.addEventListener('click', () => {
+document.querySelectorAll('.row .pl').forEach(btn => {
+  btn.addEventListener('click', e => {
+    e.preventDefault();
     const row = btn.closest('.row');
-    document.querySelectorAll('.row.playing').forEach(el => el.classList.remove('playing'));
+    document.querySelectorAll('.row.playing').forEach(r => r.classList.remove('playing'));
     row.classList.add('playing');
-    title.textContent = row.dataset.title || row.querySelector('strong').textContent;
-    sub.textContent = row.dataset.sub || row.querySelector('.info span').textContent;
-    player.hidden = false;
-    pct = 0; playing = true; toggle.innerHTML = ICON_PAUSE; start();
+    load(row.dataset.title, row.dataset.sub || '');
   });
 });
+mainPlay.addEventListener('click', () => { mini.hidden = false; setPlaying(!playing); });
+$('mini-toggle').addEventListener('click', () => setPlaying(!playing));
 
-toggle.addEventListener('click', () => {
-  playing = !playing;
-  toggle.innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
-  playing ? start() : clearInterval(timer);
-});
-
-// تمييز القسم الحالي في تنقّل الجوال
-const navLinks = document.querySelectorAll('.bottom-nav a');
-const observer = new IntersectionObserver(entries => {
+// ===== تمييز القسم الحالي =====
+const navs = document.querySelectorAll('.seg a, .tabbar a');
+const io = new IntersectionObserver(entries => {
   entries.forEach(e => {
     if (!e.isIntersecting) return;
-    navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+    navs.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
   });
-}, { rootMargin: '-45% 0px -50% 0px' });
-['home', 'ramadan', 'prayers', 'releases'].forEach(id => observer.observe(document.getElementById(id)));
+}, { rootMargin: '-40% 0px -55% 0px' });
+['home', 'ramadan', 'prayers', 'releases'].forEach(id => io.observe($(id)));
