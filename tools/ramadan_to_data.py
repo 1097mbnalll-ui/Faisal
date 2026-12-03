@@ -2,7 +2,7 @@
 
 الاستخدام:
     python3 tools/ramadan_to_data.py data/ramadan-1447.json
-ثم انسخ الناتج مكان سنة رمضان المطابقة داخل taraweeh في data.js.
+ثم انسخ الناتج مكان سنة رمضان المطابقة داخل taraweeh في docs/data.js.
 """
 import json, re, sys
 
