@@ -35,8 +35,8 @@ function toggleFav(item) {
 /* ================= فهرسة كل التلاوات بمعرّف ثابت ================= */
 function allItems() {
   const out = [];
-  years(D.taraweeh).forEach(y => (D.taraweeh[y] || []).forEach(it => out.push({
-    ...it, id: `t-${y}-${it.night}`, badge: toAr(it.night),
+  years(D.taraweeh).forEach(y => (D.taraweeh[y] || []).forEach((it, i) => out.push({
+    ...it, id: `t-${y}-${i}`, badge: toAr(it.night), note: it.detail,
     sub: `الليلة ${ORD[it.night] || toAr(it.night)}، رمضان ${toAr(y)}هـ`
   })));
   years(D.prayers).forEach(y => (D.prayers[y] || []).forEach((it, i) => out.push({
@@ -104,6 +104,8 @@ function startDemo() {
 }
 
 function play(item, startAt = 0) {
+  if (!item.src && item.youtube) return playVideo(item, startAt);
+  closeVideo();
   const p = playerEl();
   p.hidden = false;
   $('strong', p).textContent = item.title;
@@ -125,6 +127,11 @@ function play(item, startAt = 0) {
 }
 function toggle() {
   if (!current) return;
+  if (!current.src && current.youtube) {
+    if (!yt?.getPlayerState) return;
+    yt.getPlayerState() === 1 ? yt.pauseVideo() : yt.playVideo();
+    return;
+  }
   const on = !playerEl().classList.contains('playing');
   if (current.src) on ? audio.play() : audio.pause();
   else on ? startDemo() : clearInterval(demoTimer);
@@ -148,6 +155,92 @@ function mediaSession(item) {
   });
   navigator.mediaSession.setActionHandler('play', () => { if (!playerEl().classList.contains('playing')) toggle(); });
   navigator.mediaSession.setActionHandler('pause', () => { if (playerEl().classList.contains('playing')) toggle(); });
+}
+
+
+/* ================= مشغّل يوتيوب الرسمي (للتسجيلات بلا ملف صوت) ================= */
+let yt = null, ytTimer = null, ytApi = null;
+function loadYtApi() {
+  if (ytApi) return ytApi;
+  ytApi = new Promise(res => {
+    if (window.YT?.Player) return res();
+    window.onYouTubeIframeAPIReady = res;
+    const s = document.createElement('script');
+    s.src = 'https://www.youtube.com/iframe_api';
+    s.onerror = () => res(); // دون اتصال: يبقى الفيديو يعمل بدون تتبّع التقدّم
+    document.head.appendChild(s);
+  });
+  return ytApi;
+}
+function videoSheet() {
+  let v = $('#vsheet');
+  if (v) return v;
+  v = document.createElement('div');
+  v.id = 'vsheet'; v.className = 'vsheet'; v.hidden = true;
+  v.innerHTML = `
+    <div class="vhead">
+      <div class="pinfo"><strong></strong><small></small></div>
+      <button class="vclose" aria-label="إغلاق"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="vframe"></div>
+    <div class="vfoot">
+      <button class="vchapter" hidden></button>
+      <a class="vlink" target="_blank" rel="noopener">فتح في يوتيوب ↗</a>
+    </div>`;
+  document.body.appendChild(v);
+  $('.vclose', v).addEventListener('click', closeVideo);
+  return v;
+}
+function playVideo(item, startAt = 0) {
+  audio.pause(); clearInterval(demoTimer);
+  const pl = $('#player'); if (pl) pl.hidden = true;
+  const v = videoSheet();
+  current = item;
+  $('strong', v).textContent = item.title;
+  $('small', v).textContent = item.sub || '';
+  $('.vlink', v).href = `https://www.youtube.com/watch?v=${item.youtube}${startAt ? `&t=${Math.floor(startAt)}s` : ''}`;
+  const ch = $('.vchapter', v);
+  ch.hidden = !item.chapterStart;
+  if (item.chapterStart) {
+    ch.textContent = `انتقل إلى الدعاء (${toAr(fmtTime(item.chapterStart))})`;
+    ch.onclick = () => yt?.seekTo ? yt.seekTo(item.chapterStart, true) : null;
+  }
+  const frame = $('.vframe', v);
+  frame.innerHTML = '';
+  const ifr = document.createElement('iframe');
+  ifr.src = `https://www.youtube-nocookie.com/embed/${item.youtube}?autoplay=1&playsinline=1&rel=0&enablejsapi=1&start=${Math.floor(startAt)}&origin=${encodeURIComponent(location.origin)}`;
+  ifr.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+  ifr.allowFullscreen = true;
+  ifr.title = item.title;
+  frame.appendChild(ifr);
+  v.hidden = false;
+  document.body.classList.add('video-open');
+  saveLast(0, startAt);
+  setState(true);
+
+  clearInterval(ytTimer); yt = null;
+  loadYtApi().then(() => {
+    if (!window.YT?.Player || current !== item) return;
+    yt = new YT.Player(ifr, { events: { onStateChange: e => setState(e.data === 1 || e.data === 3) } });
+    ytTimer = setInterval(() => {
+      if (!yt?.getDuration) return;
+      const d = yt.getDuration(), t = yt.getCurrentTime();
+      if (d) { saveLast(t / d * 100, t); }
+    }, 3000);
+  });
+}
+function closeVideo() {
+  const v = $('#vsheet');
+  if (!v || v.hidden) return;
+  if (yt?.getCurrentTime && current?.youtube) {
+    const d = yt.getDuration(), t = yt.getCurrentTime();
+    if (d) saveLast(t / d * 100, t);
+  }
+  clearInterval(ytTimer); yt = null;
+  $('.vframe', v).innerHTML = '';
+  v.hidden = true;
+  document.body.classList.remove('video-open');
+  setState(false);
 }
 
 /* ================= التحميل للاستماع بدون إنترنت ================= */
@@ -192,7 +285,7 @@ function trackRow(item, { onRemove } = {}) {
   li.dataset.id = item.id;
   li.innerHTML = `
     <span class="badge"></span>
-    <div class="tinfo"><strong></strong><small></small></div>
+    <div class="tinfo"><strong></strong><small></small>${item.note ? '<em class="note"></em>' : ''}</div>
     ${item.duration ? `<span class="dur">${item.duration}</span>` : ''}
     ${onRemove ? `<button class="ibtn rm" aria-label="إزالة">${ICON.x}</button>` : `
       <button class="ibtn fav${isFav(item.id) ? ' on' : ''}" aria-label="المفضلة">${ICON.heart}</button>
@@ -201,6 +294,8 @@ function trackRow(item, { onRemove } = {}) {
   $('.badge', li).textContent = item.badge;
   $('strong', li).textContent = item.title;
   $('small', li).textContent = item.sub;
+  if (item.note) $('.note', li).textContent = item.note;
+  if (item.youtube && !item.src) li.classList.add('is-video');
   $('.tplay', li).addEventListener('click', () => current?.id === item.id ? toggle() : play(item));
   $('.fav', li)?.addEventListener('click', e => {
     const on = toggleFav(item);
@@ -232,8 +327,11 @@ const index = () => { const m = {}; allItems().forEach(it => m[it.id] = it); ret
 const pages = {
 
   home() {
-    const tNights = years(D.taraweeh).reduce((n, y) => n + D.taraweeh[y].length, 0);
-    $('#count-taraweeh').textContent = `${toAr(tNights)} ليلة في ${toAr(years(D.taraweeh).length)} سنوات`;
+    const ty = years(D.taraweeh);
+    const tNights = ty.reduce((n, y) => n + new Set(D.taraweeh[y].map(it => it.night)).size, 0);
+    $('#count-taraweeh').textContent = ty.length === 1
+      ? `${toAr(tNights)} ليلة، رمضان ${toAr(ty[0])}هـ`
+      : `${toAr(tNights)} ليلة في ${toAr(ty.length)} سنوات`;
     $('#count-releases').textContent = `${toAr((D.releases || []).length)} إصدارات`;
 
     // أكمل من حيث توقفت: آخر تلاوة فعلية، وإلا أول ليلة من أحدث رمضان
@@ -249,7 +347,7 @@ const pages = {
     $('#resume-play').addEventListener('click', () => {
       if (current?.id === item.id) return toggle();
       const l = store.get('last', {});
-      play(item, item.src ? (l.time || 0) : (l.pct || 0));
+      play(item, item.src || item.youtube ? (l.time || 0) : (l.pct || 0));
     });
   },
 
@@ -257,11 +355,18 @@ const pages = {
     const ys = years(D.taraweeh), list = $('#list'), idx = index();
     const show = y => {
       const items = D.taraweeh[y] || [];
-      $('#summary').textContent = `رمضان ${toAr(y)}هـ، ${toAr(items.length)} ليلة`;
+      const nights = new Set(items.map(it => it.night)).size;
+      $('#summary').textContent = `رمضان ${toAr(y)}هـ، ${toAr(nights)} ليلة، ${toAr(items.length)} تسجيلًا`;
       list.innerHTML = items.length ? '' : emptyRow('لا توجد تلاوات لهذه السنة بعد');
-      items.forEach(it => list.appendChild(trackRow(idx[`t-${y}-${it.night}`])));
+      items.forEach((it, i) => {
+        const row = trackRow(idx[`t-${y}-${i}`]);
+        if (i && items[i - 1].night === it.night) row.classList.add('cont'); // نفس الليلة
+        list.appendChild(row);
+      });
     };
     chips($('#years'), ys, ys[0], show, y => `${toAr(y)}هـ`);
+    if (ys.length < 2) $('#years').hidden = true;
+    if (D.playlist) { const a = $('#playlist'); a.href = D.playlist; a.hidden = false; }
     show(ys[0]);
   },
 
@@ -339,6 +444,7 @@ const pages = {
 
 /* ================= تشغيل ================= */
 const page = document.body.dataset.page;
+$$('a[data-link="youtube"]').forEach(a => { if (D.playlist) { a.href = D.playlist; a.target = '_blank'; a.rel = 'noopener'; } });
 // تمييز الزر الحالي في الشريط السفلي
 $$('.dock-pill a').forEach(a => a.classList.toggle('on', a.dataset.nav === page));
 pages[page]?.();

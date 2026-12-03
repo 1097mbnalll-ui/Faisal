@@ -1,6 +1,6 @@
 /* عامل الخدمة: يحفظ ملفات الموقع ليعمل بدون إنترنت،
    ويشغّل التلاوات المحمّلة من ذاكرة الجهاز */
-const SHELL = 'fh-shell-v1';
+const SHELL = 'fh-shell-v2';
 const AUDIO = 'fh-audio';
 const FILES = [
   './', 'index.html', 'taraweeh.html', 'prayers.html', 'releases.html', 'favorites.html', 'downloads.html',

@@ -1,0 +1,350 @@
+{
+  "reciter_ar": "فيصل الهاجري",
+  "hijri_year": 1447,
+  "hijri_month": 9,
+  "official_playlist": "https://www.youtube.com/playlist?list=PLiBgmoFCKyu5TytVcEZYKRZ1qjvkx1HJb",
+  "recordings_count": 42,
+  "covered_nights_count": 30,
+  "note_ar": "هذا فهرس روابط المصادر في القائمة الرسمية، لا يحتوي على ملفات صوت ولا روابط MP3. لا تمرر source_page إلى مشغّل الصوت. عند توفر نسخة مصرح باستخدامها، أضف رابطها في audio_url. وجود تلاوة لليلة لا يعني أنها كاملة. تسجيل ليلة ٢٩ يوثق التهجد مع الدعاء وليس كل صلاة التراويح.",
+  "recordings": [
+    {
+      "night": 1,
+      "type": "recitation",
+      "source_page": "https://www.youtube.com/watch?v=c5w0dx3kwBw",
+      "filename_suggestion": "faisal-alhajri-1447-09-01-recitation.mp3",
+      "audio_url": null,
+      "verification": "official_playlist_segment"
+    },
+    {
+      "night": 1,
+      "type": "dua",
+      "source_page": "https://www.youtube.com/watch?v=bBqRiwv9jQc",
+      "filename_suggestion": "faisal-alhajri-1447-09-01-dua.mp3",
+      "audio_url": null,
+      "verification": "official_playlist_segment"
+    },
+    {
+      "night": 2,
+      "type": "recitation",
+      "source_page": "https://www.youtube.com/watch?v=AztJZQ8dWJU",
+      "filename_suggestion": "faisal-alhajri-1447-09-02-recitation.mp3",
+      "audio_url": null,
+      "verification": "official_playlist_segment"
+    },
+    {
+      "night": 2,
+      "type": "dua",
+      "source_page": "https://www.youtube.com/watch?v=kuYzGkEs5GI",
+      "filename_suggestion": "faisal-alhajri-1447-09-02-dua.mp3",
+      "audio_url": null,
+      "verification": "official_playlist_segment"
+    },
+    {
+      "night": 3,
+      "type": "recitation",
+      "source_page": "https://www.youtube.com/watch?v=sCS4e89BX7A",
+      "filename_suggestion": "faisal-alhajri-1447-09-03-recitation.mp3",
+      "audio_url": null,
+      "verification": "official_playlist_segment"
+    },
+    {
+      "night": 4,
+      "type": "recitation",
+      "source_page": "https://www.youtube.com/watch?v=w1cojr167OU",
+      "filename_suggestion": "faisal-alhajri-1447-09-04-recitation.mp3",
+      "audio_url": null,
+      "verification": "official_playlist_segment",
+      "note_ar": "العنوان يصف الليلة بالكاملة، لكن القنوت غير موثّق في هذا التسجيل."
+    },
+    {
+      "night": 5,
+      "type": "recitation",
+      "source_page": "https://www.youtube.com/watch?v=QSw3w1e7r2A",
+      "filename_suggestion": "faisal-alhajri-1447-09-05-recitation.mp3",
+      "audio_url": null,
+      "verification": "official_playlist_segment"
+    },
+    {
+      "night": 5,
+      "type": "dua",
+      "source_page": "https://www.youtube.com/watch?v=4FWOQV488tg",
+      "filename_suggestion": "faisal-alhajri-1447-09-05-dua.mp3",
+      "audio_url": null,
+      "verification": "official_playlist_segment"
+    },
+    {
+      "night": 6,
+      "type": "recitation",
+      "source_page": "https://www.youtube.com/watch?v=ijcEp5k8xZg",
+      "filename_suggestion": "faisal-alhajri-1447-09-06-recitation.mp3",
+      "audio_url": null,
+      "verification": "official_playlist_segment"
+    },
+    {
+      "night": 7,
+      "type": "recitation",
+      "source_page": "https://www.youtube.com/watch?v=g-TJhsJ8QPY",
+      "filename_suggestion": "faisal-alhajri-1447-09-07-recitation.mp3",
+      "audio_url": null,
+      "verification": "official_playlist_segment"
+    },
+    {
+      "night": 8,
+      "type": "recitation",
+      "source_page": "https://www.youtube.com/watch?v=oE3FyZr3JcI",
+      "filename_suggestion": "faisal-alhajri-1447-09-08-recitation.mp3",
+      "audio_url": null,
+      "verification": "official_playlist_segment",
+      "note_ar": "العنوان يصف الليلة بالكاملة، لكن القنوت غير موثّق في هذا التسجيل."
+    },
+    {
+      "night": 9,
+      "type": "recitation",
+      "source_page": "https://www.youtube.com/watch?v=qF8XmB2YcfA",
+      "filename_suggestion": "faisal-alhajri-1447-09-09-recitation.mp3",
+      "audio_url": null,
+      "verification": "official_playlist_segment"
+    },
+    {
+      "night": 10,
+      "type": "recitation",
+      "source_page": "https://www.youtube.com/watch?v=R4SZI1VG5ko",
+      "filename_suggestion": "faisal-alhajri-1447-09-10-recitation.mp3",
+      "audio_url": null,
+      "verification": "official_playlist_segment"
+    },
+    {
+      "night": 11,
+      "type": "recitation",
+      "source_page": "https://www.youtube.com/watch?v=KBw_zMtKYxw",
+      "filename_suggestion": "faisal-alhajri-1447-09-11-recitation.mp3",
+      "audio_url": null,
+      "verification": "official_playlist_segment"
+    },
+    {
+      "night": 12,
+      "type": "recitation",
+      "source_page": "https://www.youtube.com/watch?v=HE5LhYK6dXg",
+      "filename_suggestion": "faisal-alhajri-1447-09-12-recitation.mp3",
+      "audio_url": null,
+      "verification": "official_playlist_segment"
+    },
+    {
+      "night": 13,
+      "type": "recitation",
+      "source_page": "https://www.youtube.com/watch?v=q_LhVDjFch0",
+      "filename_suggestion": "faisal-alhajri-1447-09-13-recitation.mp3",
+      "audio_url": null,
+      "verification": "official_playlist_segment"
+    },
+    {
+      "night": 14,
+      "type": "recitation",
+      "source_page": "https://www.youtube.com/watch?v=2ZsK8yOmoi4",
+      "filename_suggestion": "faisal-alhajri-1447-09-14-recitation.mp3",
+      "audio_url": null,
+      "verification": "official_playlist_segment"
+    },
+    {
+      "night": 15,
+      "type": "recitation",
+      "source_page": "https://www.youtube.com/watch?v=57V8leWl0iU",
+      "filename_suggestion": "faisal-alhajri-1447-09-15-recitation.mp3",
+      "audio_url": null,
+      "verification": "official_playlist_segment"
+    },
+    {
+      "night": 16,
+      "type": "recitation",
+      "source_page": "https://www.youtube.com/watch?v=ZAv1IQey_QE",
+      "filename_suggestion": "faisal-alhajri-1447-09-16-recitation.mp3",
+      "audio_url": null,
+      "verification": "official_playlist_segment"
+    },
+    {
+      "night": 17,
+      "type": "recitation",
+      "source_page": "https://www.youtube.com/watch?v=no2pyfCvA1c",
+      "filename_suggestion": "faisal-alhajri-1447-09-17-recitation.mp3",
+      "audio_url": null,
+      "verification": "official_playlist_segment"
+    },
+    {
+      "night": 18,
+      "type": "recitation",
+      "source_page": "https://www.youtube.com/watch?v=xBo6CJi-O9k",
+      "filename_suggestion": "faisal-alhajri-1447-09-18-recitation.mp3",
+      "audio_url": null,
+      "verification": "official_playlist_segment"
+    },
+    {
+      "night": 19,
+      "type": "recitation",
+      "source_page": "https://www.youtube.com/watch?v=Tm0DrW4SjbI",
+      "filename_suggestion": "faisal-alhajri-1447-09-19-recitation.mp3",
+      "audio_url": null,
+      "verification": "official_playlist_segment"
+    },
+    {
+      "night": 20,
+      "type": "recitation",
+      "source_page": "https://www.youtube.com/watch?v=byrFxJSmUio",
+      "filename_suggestion": "faisal-alhajri-1447-09-20-recitation.mp3",
+      "audio_url": null,
+      "verification": "official_playlist_segment"
+    },
+    {
+      "night": 21,
+      "type": "recitation",
+      "source_page": "https://www.youtube.com/watch?v=xsa_cTcIIi0",
+      "filename_suggestion": "faisal-alhajri-1447-09-21-recitation.mp3",
+      "audio_url": null,
+      "verification": "official_playlist_segment"
+    },
+    {
+      "night": 21,
+      "type": "dua",
+      "source_page": "https://www.youtube.com/watch?v=YN63y3xLPqM",
+      "filename_suggestion": "faisal-alhajri-1447-09-21-dua.mp3",
+      "audio_url": null,
+      "verification": "official_playlist_segment"
+    },
+    {
+      "night": 22,
+      "type": "recitation",
+      "source_page": "https://www.youtube.com/watch?v=8OHGSQWYQa4",
+      "filename_suggestion": "faisal-alhajri-1447-09-22-recitation.mp3",
+      "audio_url": null,
+      "verification": "official_playlist_segment"
+    },
+    {
+      "night": 22,
+      "type": "dua",
+      "source_page": "https://www.youtube.com/watch?v=voSfaa8cu3I",
+      "filename_suggestion": "faisal-alhajri-1447-09-22-dua.mp3",
+      "audio_url": null,
+      "verification": "official_playlist_segment"
+    },
+    {
+      "night": 23,
+      "type": "recitation",
+      "source_page": "https://www.youtube.com/watch?v=P3fQcgtafD4",
+      "filename_suggestion": "faisal-alhajri-1447-09-23-recitation.mp3",
+      "audio_url": null,
+      "verification": "official_playlist_segment"
+    },
+    {
+      "night": 23,
+      "type": "dua",
+      "source_page": "https://www.youtube.com/watch?v=VIBpEn35Gko",
+      "filename_suggestion": "faisal-alhajri-1447-09-23-dua.mp3",
+      "audio_url": null,
+      "verification": "official_playlist_segment"
+    },
+    {
+      "night": 24,
+      "type": "recitation",
+      "source_page": "https://www.youtube.com/watch?v=yLahKCa6EwI",
+      "filename_suggestion": "faisal-alhajri-1447-09-24-recitation.mp3",
+      "audio_url": null,
+      "verification": "official_playlist_segment"
+    },
+    {
+      "night": 25,
+      "type": "recitation",
+      "source_page": "https://www.youtube.com/watch?v=XehFFZ4R19k",
+      "filename_suggestion": "faisal-alhajri-1447-09-25-recitation.mp3",
+      "audio_url": null,
+      "verification": "official_playlist_segment"
+    },
+    {
+      "night": 25,
+      "type": "dua",
+      "source_page": "https://www.youtube.com/watch?v=BITum0ynIBU",
+      "filename_suggestion": "faisal-alhajri-1447-09-25-dua.mp3",
+      "audio_url": null,
+      "verification": "official_playlist_segment"
+    },
+    {
+      "night": 26,
+      "type": "recitation",
+      "source_page": "https://www.youtube.com/watch?v=b9XPcr4PTOs",
+      "filename_suggestion": "faisal-alhajri-1447-09-26-recitation.mp3",
+      "audio_url": null,
+      "verification": "official_playlist_segment"
+    },
+    {
+      "night": 27,
+      "type": "recitation",
+      "source_page": "https://www.youtube.com/watch?v=w5uZ61XGg6E",
+      "filename_suggestion": "faisal-alhajri-1447-09-27-recitation.mp3",
+      "audio_url": null,
+      "verification": "official_playlist_segment"
+    },
+    {
+      "night": 27,
+      "type": "dua",
+      "source_page": "https://www.youtube.com/watch?v=mDTtzJOLZDU",
+      "filename_suggestion": "faisal-alhajri-1447-09-27-dua.mp3",
+      "audio_url": null,
+      "verification": "official_playlist_segment"
+    },
+    {
+      "night": 28,
+      "type": "recitation",
+      "source_page": "https://www.youtube.com/watch?v=LqabPPGMVUg",
+      "filename_suggestion": "faisal-alhajri-1447-09-28-recitation.mp3",
+      "audio_url": null,
+      "verification": "official_playlist_segment"
+    },
+    {
+      "night": 29,
+      "type": "tahajjud_with_dua",
+      "source_page": "https://www.youtube.com/watch?v=Ty0z4wqVkuk",
+      "filename_suggestion": "faisal-alhajri-1447-09-29-tahajjud-with-dua.mp3",
+      "audio_url": null,
+      "verification": "official_description_tahajjud_and_dua",
+      "dua_starts_at_seconds": 2670
+    },
+    {
+      "night": 30,
+      "type": "tarawih_recitation",
+      "source_page": "https://www.youtube.com/watch?v=G2z02A-Q05I",
+      "filename_suggestion": "faisal-alhajri-1447-09-30-tarawih-recitation.mp3",
+      "audio_url": null,
+      "verification": "official_playlist_segment"
+    },
+    {
+      "night": 30,
+      "type": "tahajjud_al_dukhan",
+      "source_page": "https://www.youtube.com/watch?v=6GA9B5fLDTg",
+      "filename_suggestion": "faisal-alhajri-1447-09-30-tahajjud-al-dukhan.mp3",
+      "audio_url": null,
+      "verification": "official_playlist_segment"
+    },
+    {
+      "night": 30,
+      "type": "tahajjud_al_rahman",
+      "source_page": "https://www.youtube.com/watch?v=ZKCryAbse90",
+      "filename_suggestion": "faisal-alhajri-1447-09-30-tahajjud-al-rahman.mp3",
+      "audio_url": null,
+      "verification": "official_playlist_segment"
+    },
+    {
+      "night": 30,
+      "type": "tahajjud_al_insan",
+      "source_page": "https://www.youtube.com/watch?v=ViexBv8znpU",
+      "filename_suggestion": "faisal-alhajri-1447-09-30-tahajjud-al-insan.mp3",
+      "audio_url": null,
+      "verification": "official_playlist_segment"
+    },
+    {
+      "night": 30,
+      "type": "tahajjud_al_mutaffifin",
+      "source_page": "https://www.youtube.com/watch?v=2AAolLDyvVQ",
+      "filename_suggestion": "faisal-alhajri-1447-09-30-tahajjud-al-mutaffifin.mp3",
+      "audio_url": null,
+      "verification": "official_playlist_segment"
+    }
+  ]
+}
