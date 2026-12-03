@@ -52,7 +52,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 }
 .pre { font-size: .8rem; color: var(--muted); letter-spacing: .3px; }
 h1 {
-  font-family: "Aref Ruqaa", serif; font-weight: 700; font-size: 2.6rem; line-height: 1.5;
+  font-family: "Aref Ruqaa", serif; font-weight: 700; font-size: clamp(1.9rem, 8.5vw, 2.5rem); line-height: 1.6;
   background: linear-gradient(180deg, var(--sky), var(--sky-d));
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
@@ -132,7 +132,7 @@ h2 { font-size: 1.15rem; font-weight: 600; }
   width: min(440px, calc(100% - 2.4rem)); display: flex; gap: .6rem; z-index: 20;
 }
 .dock-pill {
-  flex: 1; display: grid; grid-template-columns: 1fr 1fr; padding: 5px; border-radius: 999px;
+  flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); padding: 5px; border-radius: 999px;
   background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   box-shadow: 0 10px 30px -12px rgba(15,39,51,.25);
 }
