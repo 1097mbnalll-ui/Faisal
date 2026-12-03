@@ -1,9 +1,9 @@
 /* عامل الخدمة: يحفظ ملفات الموقع ليعمل بدون إنترنت،
    ويشغّل التلاوات المحمّلة من ذاكرة الجهاز */
-const SHELL = 'fh-shell-v2';
+const SHELL = 'fh-shell-v3';
 const AUDIO = 'fh-audio';
 const FILES = [
-  './', 'index.html', 'taraweeh.html', 'prayers.html', 'releases.html', 'favorites.html', 'downloads.html',
+  './', 'index.html',
   'styles.css', 'app.js', 'data.js', 'manifest.json', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png'
 ];
 

@@ -16,72 +16,168 @@
   <meta name="apple-mobile-web-app-title" content="الهاجري" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body data-page="home">
+<body>
   <div class="pattern" aria-hidden="true"></div>
 
-  <main class="app">
+  <section class="view" data-view="home">
+    <main class="app">
 
-    <!-- ===== الرأس ===== -->
-    <header class="head">
-      <div class="ring"><div class="photo">صورة الشيخ</div></div>
-      <p class="pre">تلاوات القارئ</p>
-      <h1>فيصل بن محمد الهاجري</h1>
-    </header>
+        <!-- ===== الرأس ===== -->
+        <header class="head">
+          <div class="ring"><div class="photo">صورة الشيخ</div></div>
+          <p class="pre">تلاوات القارئ</p>
+          <h1>فيصل بن محمد الهاجري</h1>
+        </header>
 
-    <!-- ===== أكمل من حيث توقفت ===== -->
-    <section class="resume" id="resume">
-      <div class="resume-text">
-        <small>أكمل من حيث توقفت</small>
-        <strong>الليلة السابعة · رمضان ١٤٤٦</strong>
-        <span>سورة [—] · بقي ١٤ دقيقة</span>
-        <div class="progress"><i style="width:62%"></i></div>
-      </div>
-      <button class="resume-play" id="resume-play" aria-label="تشغيل"></button>
-    </section>
+        <!-- ===== أكمل من حيث توقفت ===== -->
+        <section class="resume" data-r="resume">
+          <div class="resume-text">
+            <small>أكمل من حيث توقفت</small>
+            <strong>الليلة السابعة · رمضان ١٤٤٦</strong>
+            <span>سورة [—] · بقي ١٤ دقيقة</span>
+            <div class="progress"><i style="width:62%"></i></div>
+          </div>
+          <button class="resume-play" data-r="resume-play" aria-label="تشغيل"></button>
+        </section>
 
-    <!-- ===== الأقسام: التراويح والفروض (طولي) + الإصدارات (عرضي) ===== -->
-    <section class="tiles">
-      <a href="taraweeh.html" class="tile tall t-taraweeh">
-        <svg class="tile-ic" viewBox="0 0 48 48"><path d="M30 6a18 18 0 1 0 12 30A15 15 0 0 1 30 6z"/><path class="fill" d="M36 10l1.5 3.5L41 15l-3.5 1.5L36 20l-1.5-3.5L31 15l3.5-1.5z"/></svg>
-        <div>
-          <h2>التراويح</h2>
-          <small id="count-taraweeh"></small>
+        <!-- ===== الأقسام: التراويح والفروض (طولي) + الإصدارات (عرضي) ===== -->
+        <section class="tiles">
+          <a href="#/taraweeh" class="tile tall t-taraweeh">
+            <svg class="tile-ic" viewBox="0 0 48 48"><path d="M30 6a18 18 0 1 0 12 30A15 15 0 0 1 30 6z"/><path class="fill" d="M36 10l1.5 3.5L41 15l-3.5 1.5L36 20l-1.5-3.5L31 15l3.5-1.5z"/></svg>
+            <div>
+              <h2>التراويح</h2>
+              <small data-r="count-taraweeh"></small>
+            </div>
+            <span class="go">←</span>
+          </a>
+          <a href="#/prayers" class="tile tall t-prayers">
+            <svg class="tile-ic" viewBox="0 0 48 48"><path d="M24 5c0 3-3 4-3 7h6c0-3-3-4-3-7zM13 27a11 11 0 0 1 22 0v15H13z"/><path d="M7 42V30M41 42V30M4 42h40M20 42v-7a4 4 0 0 1 8 0v7"/></svg>
+            <div>
+              <h2>الفروض</h2>
+              <small>الفجر · المغرب · العشاء</small>
+            </div>
+            <span class="go">←</span>
+          </a>
+          <a href="#/releases" class="tile wide t-releases">
+            <div class="stack"><i></i><i></i><i></i></div>
+            <div>
+              <h2>الإصدارات</h2>
+              <small data-r="count-releases"></small>
+            </div>
+            <span class="go">←</span>
+          </a>
+        </section>
+
+        <footer class="foot">
+          <a href="#" data-link="youtube">يوتيوب</a><a href="#">إكس</a><a href="#">تيليجرام</a>
+        </footer>
+      </main>
+  </section>
+
+  <section class="view" data-view="taraweeh" hidden>
+    <header class="page-head">
+        <a href="#/" class="back" data-r="back" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+        <h1 class="page-title" data-r="page-title">التراويح</h1>
+        <span class="back-spacer"></span>
+      </header>
+
+      <main class="app inner">
+        <section class="intro t-taraweeh">
+          <svg class="intro-ic" viewBox="0 0 48 48"><path d="M30 6a18 18 0 1 0 12 30A15 15 0 0 1 30 6z"/><path class="fill" d="M36 10l1.5 3.5L41 15l-3.5 1.5L36 20l-1.5-3.5L31 15l3.5-1.5z"/></svg>
+          <div><h2>تلاوات التراويح</h2><small data-r="summary"></small><a data-r="playlist" class="intro-link" target="_blank" rel="noopener" hidden>القائمة الرسمية على يوتيوب ↗</a></div>
+        </section>
+        <div class="chips" data-r="years"></div>
+        <ul class="tracks" data-r="list"></ul>
+      </main>
+  </section>
+
+  <section class="view" data-view="prayers" hidden>
+    <header class="page-head">
+        <a href="#/" class="back" data-r="back" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+        <h1 class="page-title" data-r="page-title">الفروض</h1>
+        <span class="back-spacer"></span>
+      </header>
+
+      <main class="app inner">
+        <div class="seg" data-r="prayer-seg"></div>
+        <div class="chips" data-r="years"></div>
+        <ul class="tracks" data-r="list"></ul>
+      </main>
+  </section>
+
+  <section class="view" data-view="releases" hidden>
+    <header class="page-head">
+        <a href="#/" class="back" data-r="back" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+        <h1 class="page-title" data-r="page-title">الإصدارات</h1>
+        <span class="back-spacer"></span>
+      </header>
+
+      <main class="app inner">
+        <div class="rgrid" data-r="grid"></div>
+        <section data-r="detail" hidden>
+          <div class="rhead">
+            <div class="rcover big c1" data-r="rel-cover"></div>
+            <div><h2 data-r="rel-name"></h2><small data-r="rel-meta"></small></div>
+          </div>
+          <ul class="tracks" data-r="list"></ul>
+        </section>
+      </main>
+  </section>
+
+  <section class="view" data-view="favorites" hidden>
+    <header class="page-head">
+        <a href="#/" class="back" data-r="back" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+        <h1 class="page-title" data-r="page-title">المفضلة</h1>
+        <span class="back-spacer"></span>
+      </header>
+
+      <main class="app inner">
+        <section class="intro">
+          <svg class="intro-ic" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+          <div><h2>تلاواتك المفضلة</h2><small data-r="summary"></small></div>
+        </section>
+        <ul class="tracks" data-r="list"></ul>
+        <div class="empty-state" data-r="empty" hidden>
+          <svg class="empty-ic" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>
+          <strong>لا توجد تلاوات في المفضلة</strong>
+          <p>اضغط على القلب بجانب أي تلاوة لتظهر هنا.</p>
+          <a href="#/taraweeh" class="btn-soft">تصفّح التراويح</a>
         </div>
-        <span class="go">←</span>
-      </a>
-      <a href="prayers.html" class="tile tall t-prayers">
-        <svg class="tile-ic" viewBox="0 0 48 48"><path d="M24 5c0 3-3 4-3 7h6c0-3-3-4-3-7zM13 27a11 11 0 0 1 22 0v15H13z"/><path d="M7 42V30M41 42V30M4 42h40M20 42v-7a4 4 0 0 1 8 0v7"/></svg>
-        <div>
-          <h2>الفروض</h2>
-          <small>الفجر · المغرب · العشاء</small>
-        </div>
-        <span class="go">←</span>
-      </a>
-      <a href="releases.html" class="tile wide t-releases">
-        <div class="stack"><i></i><i></i><i></i></div>
-        <div>
-          <h2>الإصدارات</h2>
-          <small id="count-releases"></small>
-        </div>
-        <span class="go">←</span>
-      </a>
-    </section>
+      </main>
+  </section>
 
-    <footer class="foot">
-      <a href="#" data-link="youtube">يوتيوب</a><a href="#">إكس</a><a href="#">تيليجرام</a>
-    </footer>
-  </main>
+  <section class="view" data-view="downloads" hidden>
+    <header class="page-head">
+        <a href="#/" class="back" data-r="back" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+        <h1 class="page-title" data-r="page-title">تحميلاتي</h1>
+        <span class="back-spacer"></span>
+      </header>
+
+      <main class="app inner">
+        <section class="intro">
+          <svg class="intro-ic" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/></svg>
+          <div><h2>للاستماع بدون إنترنت</h2><small data-r="summary"></small></div>
+        </section>
+        <ul class="tracks" data-r="list"></ul>
+        <div class="empty-state" data-r="empty" hidden>
+          <svg class="empty-ic" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/></svg>
+          <strong>لا توجد تحميلات بعد</strong>
+          <p>اضغط زر التحميل بجانب أي تلاوة لتحفظها في جهازك وتسمعها بدون إنترنت.</p>
+          <a href="#/taraweeh" class="btn-soft">تصفّح التراويح</a>
+        </div>
+      </main>
+  </section>
 
   <!-- ===== الشريط السفلي العائم ===== -->
   <nav class="dock">
     <div class="dock-pill">
-      <a href="index.html" data-nav="home">
+      <a href="#/" data-nav="home">
         <svg viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5v9h-5v-5.5H9V20H4z"/></svg>الرئيسية
       </a>
-      <a href="downloads.html" data-nav="downloads">
+      <a href="#/downloads" data-nav="downloads">
         <svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/></svg>تحميلاتي
       </a>
-      <a href="favorites.html" data-nav="favorites">
+      <a href="#/favorites" data-nav="favorites">
         <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>المفضلة
       </a>
     </div>
