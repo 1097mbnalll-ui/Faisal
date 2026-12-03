@@ -26,13 +26,13 @@ function tick() {
   progress.style.width = pct + '%';
 }
 
-document.querySelectorAll('.track .play, .card .play').forEach(btn => {
+document.querySelectorAll('.track .play, .card .play, .mini .play').forEach(btn => {
   btn.addEventListener('click', () => {
-    const item = btn.closest('.track, .card');
+    const item = btn.closest('.track, .card, .mini');
     document.querySelectorAll('.playing').forEach(el => el.classList.remove('playing'));
     item.classList.add('playing');
-    const t = item.querySelector('strong, h3').textContent;
-    const s = item.querySelector('.info span, .prayer')?.textContent || '';
+    const t = item.dataset.title || item.querySelector('strong').textContent;
+    const s = item.dataset.sub || item.querySelector('.info span, .prayer')?.textContent || '';
     title.textContent = t;
     sub.textContent = s;
     player.hidden = false;
@@ -50,3 +50,13 @@ toggle.addEventListener('click', () => {
   clearInterval(timer);
   if (playing) timer = setInterval(tick, 500);
 });
+
+// تمييز القسم الحالي في شريط التنقّل السفلي
+const navLinks = document.querySelectorAll('.bottom-nav a');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+  });
+}, { rootMargin: '-45% 0px -50% 0px' });
+['home', 'ramadan', 'prayers', 'releases'].forEach(id => observer.observe(document.getElementById(id)));

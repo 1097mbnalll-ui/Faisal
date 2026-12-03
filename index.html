@@ -2,202 +2,272 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>الشيخ فيصل الهاجري | التلاوات</title>
   <meta name="description" content="تلاوات الشيخ فيصل الهاجري: تلاوات شهر رمضان، تلاوات الفروض، والإصدارات." />
+  <meta name="theme-color" content="#eaf7fd" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
   <!-- ===== الشريط العلوي ===== -->
-  <header class="site-header">
-    <div class="container nav">
-      <a href="#" class="brand">
-        <span class="brand-mark">ف</span>
-        <span class="brand-text">
-          <strong>الشيخ فيصل الهاجري</strong>
-          <small>التلاوات الرسمية</small>
-        </span>
-      </a>
-      <nav class="nav-links">
+  <header class="topbar">
+    <div class="container topbar-row">
+      <button class="icon-btn" aria-label="القائمة">
+        <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <nav class="top-links">
+        <a href="#latest">آخر الإضافات</a>
         <a href="#ramadan">تلاوات رمضان</a>
         <a href="#prayers">تلاوات الفروض</a>
         <a href="#releases">الإصدارات</a>
       </nav>
+      <button class="icon-btn" aria-label="بحث">
+        <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+      </button>
     </div>
   </header>
 
-  <!-- ===== الواجهة ===== -->
-  <section class="hero">
-    <div class="container hero-grid">
-      <div class="hero-text">
-        <p class="eyebrow">﴿ وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا ﴾</p>
-        <h1>الشيخ فيصل الهاجري</h1>
-        <p class="lead">تلاوات من صلاة التراويح والقيام في شهر رمضان، وتلاوات الصلوات المفروضة، والإصدارات القرآنية.</p>
-        <div class="hero-actions">
-          <a href="#ramadan" class="btn">تلاوات رمضان</a>
-          <a href="#prayers" class="btn btn-ghost">تلاوات الفروض</a>
+  <!-- ===== الواجهة: الاسم + الأقسام الرئيسية ===== -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="title-block">
+        <p class="pre-title">تلاوات فضيلة الشيخ</p>
+        <h1 class="name">فيصل الهاجري</h1>
+        <div class="ornament" aria-hidden="true">
+          <span></span>
+          <svg viewBox="0 0 40 40"><path d="M20 2l5 13 13 5-13 5-5 13-5-13L2 20l13-5z"/></svg>
+          <span></span>
         </div>
       </div>
-      <div class="hero-card">
-        <div class="portrait"><span>صورة الشيخ</span></div>
+
+      <!-- الأقسام على شكل أقواس محاريب متجاورة -->
+      <div class="arches">
+        <a href="#ramadan" class="arch">
+          <span class="arch-inner">
+            <svg class="arch-icon" viewBox="0 0 48 48"><path d="M30 6a18 18 0 1 0 12 30A15 15 0 0 1 30 6z"/><path d="M36 10l1.5 3.5L41 15l-3.5 1.5L36 20l-1.5-3.5L31 15l3.5-1.5z" class="fill"/></svg>
+            <strong>تلاوات رمضان</strong>
+            <small>التراويح والقيام</small>
+          </span>
+        </a>
+        <a href="#prayers" class="arch arch-main">
+          <span class="arch-inner">
+            <svg class="arch-icon" viewBox="0 0 48 48"><path d="M24 4c0 4-3 5-3 8h6c0-3-3-4-3-8zM12 26a12 12 0 0 1 24 0v16H12z"/><path d="M6 42V30M42 42V30M4 42h40M20 42v-8a4 4 0 0 1 8 0v8"/></svg>
+            <strong>تلاوات الفروض</strong>
+            <small>الفجر · المغرب · العشاء</small>
+          </span>
+        </a>
+        <a href="#releases" class="arch">
+          <span class="arch-inner">
+            <svg class="arch-icon" viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="5"/><path d="M24 10a14 14 0 0 1 14 14"/></svg>
+            <strong>الإصدارات</strong>
+            <small>المجموعات القرآنية</small>
+          </span>
+        </a>
+      </div>
+
+      <div class="socials">
+        <a href="#" class="social" aria-label="يوتيوب"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M10.5 9.5v5l4.5-2.5z" class="fill"/></svg></a>
+        <a href="#" class="social" aria-label="إكس"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></a>
+        <a href="#" class="social" aria-label="تيليجرام"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l6 2 2 6 3-4 5 4z"/><path d="M9 13l8-6"/></svg></a>
+        <a href="#" class="social" aria-label="ساوندكلاود"><svg viewBox="0 0 24 24"><path d="M3 15v-2M6 16v-5M9 16V9M12 16V7a5 5 0 0 1 5 4 3 3 0 0 1 2 5z"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== آخر الإضافات ===== -->
+  <section id="latest" class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2 class="section-title"><span class="tick"></span>آخر الإضافات</h2>
+        <a href="#" class="see-all">عرض الكل ←</a>
+      </div>
+      <div class="latest-row">
+        <article class="mini" data-title="الليلة الأولى — سورة البقرة" data-sub="تراويح · رمضان ١٤٤٧هـ">
+          <button class="play" aria-label="تشغيل">▶</button>
+          <div><strong>سورة البقرة</strong><span>تراويح · الليلة الأولى</span></div>
+        </article>
+        <article class="mini" data-title="سورة [—]" data-sub="صلاة الفجر">
+          <button class="play" aria-label="تشغيل">▶</button>
+          <div><strong>سورة [—]</strong><span>فرض · الفجر</span></div>
+        </article>
+        <article class="mini" data-title="سورة [—]" data-sub="صلاة المغرب">
+          <button class="play" aria-label="تشغيل">▶</button>
+          <div><strong>سورة [—]</strong><span>فرض · المغرب</span></div>
+        </article>
+        <article class="mini" data-title="[اسم الإصدار]" data-sub="إصدار جديد">
+          <button class="play" aria-label="تشغيل">▶</button>
+          <div><strong>[اسم الإصدار]</strong><span>إصدار جديد</span></div>
+        </article>
       </div>
     </div>
   </section>
 
   <!-- ===== تلاوات رمضان ===== -->
-  <section id="ramadan" class="section">
+  <section id="ramadan" class="section section-tint">
     <div class="container">
       <div class="section-head">
-        <div>
-          <span class="kicker">🌙 شهر رمضان</span>
-          <h2 class="section-title">تلاوات رمضان</h2>
-        </div>
-        <div class="tabs" data-group="ramadan">
-          <button class="tab active" data-filter="all">الكل</button>
-          <button class="tab" data-filter="taraweeh">التراويح</button>
-          <button class="tab" data-filter="qiyam">القيام</button>
-          <select class="year">
-            <option>رمضان ١٤٤٧هـ</option>
-            <option>رمضان ١٤٤٦هـ</option>
-            <option>رمضان ١٤٤٥هـ</option>
-          </select>
-        </div>
+        <h2 class="section-title"><span class="tick"></span>تلاوات رمضان</h2>
+        <select class="year" aria-label="السنة">
+          <option>رمضان ١٤٤٧هـ</option>
+          <option>رمضان ١٤٤٦هـ</option>
+          <option>رمضان ١٤٤٥هـ</option>
+        </select>
+      </div>
+      <div class="tabs" data-group="ramadan">
+        <button class="tab active" data-filter="all">الكل</button>
+        <button class="tab" data-filter="taraweeh">التراويح</button>
+        <button class="tab" data-filter="qiyam">القيام</button>
       </div>
 
       <ul class="tracks" data-list="ramadan">
         <li class="track" data-type="taraweeh">
-          <button class="play" aria-label="تشغيل">▶</button>
-          <div class="info"><strong>الليلة الأولى — سورة البقرة</strong><span>صلاة التراويح · [الآيات ١–٧٤]</span></div>
+          <span class="night">١</span>
+          <div class="info"><strong>سورة البقرة</strong><span>التراويح · [الآيات ١–٧٤]</span></div>
           <span class="time">32:15</span>
-          <a href="#" class="dl" aria-label="تحميل">⬇</a>
+          <button class="play" aria-label="تشغيل">▶</button>
         </li>
         <li class="track" data-type="taraweeh">
-          <button class="play" aria-label="تشغيل">▶</button>
-          <div class="info"><strong>الليلة الثانية — سورة البقرة</strong><span>صلاة التراويح · [الآيات ٧٥–١٤١]</span></div>
+          <span class="night">٢</span>
+          <div class="info"><strong>سورة البقرة</strong><span>التراويح · [الآيات ٧٥–١٤١]</span></div>
           <span class="time">30:48</span>
-          <a href="#" class="dl" aria-label="تحميل">⬇</a>
+          <button class="play" aria-label="تشغيل">▶</button>
         </li>
         <li class="track" data-type="taraweeh">
-          <button class="play" aria-label="تشغيل">▶</button>
-          <div class="info"><strong>الليلة الثالثة — سورة البقرة</strong><span>صلاة التراويح · [الآيات ١٤٢–٢٠٢]</span></div>
+          <span class="night">٣</span>
+          <div class="info"><strong>سورة البقرة</strong><span>التراويح · [الآيات ١٤٢–٢٠٢]</span></div>
           <span class="time">31:02</span>
-          <a href="#" class="dl" aria-label="تحميل">⬇</a>
+          <button class="play" aria-label="تشغيل">▶</button>
         </li>
         <li class="track" data-type="qiyam">
-          <button class="play" aria-label="تشغيل">▶</button>
-          <div class="info"><strong>ليلة ٢١ — سورة [—]</strong><span>صلاة القيام · العشر الأواخر</span></div>
+          <span class="night">٢١</span>
+          <div class="info"><strong>سورة [—]</strong><span>القيام · العشر الأواخر</span></div>
           <span class="time">45:30</span>
-          <a href="#" class="dl" aria-label="تحميل">⬇</a>
+          <button class="play" aria-label="تشغيل">▶</button>
         </li>
         <li class="track" data-type="qiyam">
-          <button class="play" aria-label="تشغيل">▶</button>
-          <div class="info"><strong>ليلة ٢٧ — دعاء الختم</strong><span>صلاة القيام · ختم القرآن</span></div>
+          <span class="night">٢٧</span>
+          <div class="info"><strong>دعاء ختم القرآن</strong><span>القيام · ليلة الختم</span></div>
           <span class="time">28:12</span>
-          <a href="#" class="dl" aria-label="تحميل">⬇</a>
+          <button class="play" aria-label="تشغيل">▶</button>
         </li>
       </ul>
-      <div class="center"><a href="#" class="btn btn-ghost">جميع ليالي رمضان</a></div>
     </div>
   </section>
 
   <!-- ===== تلاوات الفروض ===== -->
-  <section id="prayers" class="section section-alt">
+  <section id="prayers" class="section">
     <div class="container">
       <div class="section-head">
-        <div>
-          <span class="kicker">🕌 الصلوات المفروضة</span>
-          <h2 class="section-title">تلاوات الفروض</h2>
-        </div>
-        <div class="tabs" data-group="prayers">
-          <button class="tab active" data-filter="all">الكل</button>
-          <button class="tab" data-filter="fajr">الفجر</button>
-          <button class="tab" data-filter="maghrib">المغرب</button>
-          <button class="tab" data-filter="isha">العشاء</button>
-        </div>
+        <h2 class="section-title"><span class="tick"></span>تلاوات الفروض</h2>
+      </div>
+      <div class="tabs" data-group="prayers">
+        <button class="tab active" data-filter="all">الكل</button>
+        <button class="tab" data-filter="fajr">الفجر</button>
+        <button class="tab" data-filter="maghrib">المغرب</button>
+        <button class="tab" data-filter="isha">العشاء</button>
       </div>
 
       <div class="cards" data-list="prayers">
         <article class="card" data-type="fajr">
-          <div class="card-top fajr"><span class="prayer">الفجر</span><button class="play big" aria-label="تشغيل">▶</button></div>
-          <div class="card-body"><h3>سورة [—]</h3><p>[الآيات] · [التاريخ]</p><span class="time">06:40</span></div>
+          <div class="card-top fajr"><span class="prayer">الفجر</span><button class="play" aria-label="تشغيل">▶</button></div>
+          <div class="card-body"><strong>سورة [—]</strong><span>[الآيات] · [التاريخ]</span></div>
         </article>
         <article class="card" data-type="maghrib">
-          <div class="card-top maghrib"><span class="prayer">المغرب</span><button class="play big" aria-label="تشغيل">▶</button></div>
-          <div class="card-body"><h3>سورة [—]</h3><p>[الآيات] · [التاريخ]</p><span class="time">04:15</span></div>
+          <div class="card-top maghrib"><span class="prayer">المغرب</span><button class="play" aria-label="تشغيل">▶</button></div>
+          <div class="card-body"><strong>سورة [—]</strong><span>[الآيات] · [التاريخ]</span></div>
         </article>
         <article class="card" data-type="isha">
-          <div class="card-top isha"><span class="prayer">العشاء</span><button class="play big" aria-label="تشغيل">▶</button></div>
-          <div class="card-body"><h3>سورة [—]</h3><p>[الآيات] · [التاريخ]</p><span class="time">05:02</span></div>
+          <div class="card-top isha"><span class="prayer">العشاء</span><button class="play" aria-label="تشغيل">▶</button></div>
+          <div class="card-body"><strong>سورة [—]</strong><span>[الآيات] · [التاريخ]</span></div>
         </article>
         <article class="card" data-type="fajr">
-          <div class="card-top fajr"><span class="prayer">الفجر</span><button class="play big" aria-label="تشغيل">▶</button></div>
-          <div class="card-body"><h3>سورة [—]</h3><p>[الآيات] · [التاريخ]</p><span class="time">07:21</span></div>
+          <div class="card-top fajr"><span class="prayer">الفجر</span><button class="play" aria-label="تشغيل">▶</button></div>
+          <div class="card-body"><strong>سورة [—]</strong><span>[الآيات] · [التاريخ]</span></div>
         </article>
         <article class="card" data-type="maghrib">
-          <div class="card-top maghrib"><span class="prayer">المغرب</span><button class="play big" aria-label="تشغيل">▶</button></div>
-          <div class="card-body"><h3>سورة [—]</h3><p>[الآيات] · [التاريخ]</p><span class="time">03:58</span></div>
+          <div class="card-top maghrib"><span class="prayer">المغرب</span><button class="play" aria-label="تشغيل">▶</button></div>
+          <div class="card-body"><strong>سورة [—]</strong><span>[الآيات] · [التاريخ]</span></div>
         </article>
         <article class="card" data-type="isha">
-          <div class="card-top isha"><span class="prayer">العشاء</span><button class="play big" aria-label="تشغيل">▶</button></div>
-          <div class="card-body"><h3>سورة [—]</h3><p>[الآيات] · [التاريخ]</p><span class="time">04:47</span></div>
+          <div class="card-top isha"><span class="prayer">العشاء</span><button class="play" aria-label="تشغيل">▶</button></div>
+          <div class="card-body"><strong>سورة [—]</strong><span>[الآيات] · [التاريخ]</span></div>
         </article>
       </div>
     </div>
   </section>
 
   <!-- ===== الإصدارات ===== -->
-  <section id="releases" class="section section-dark">
+  <section id="releases" class="section section-deep">
     <div class="container">
-      <span class="kicker light">💿 الإصدارات</span>
-      <h2 class="section-title light">الإصدارات</h2>
+      <div class="section-head">
+        <h2 class="section-title light"><span class="tick"></span>الإصدارات</h2>
+      </div>
       <div class="releases">
         <article class="release">
-          <div class="cover c1"><span>[غلاف]</span></div>
+          <div class="cover c1"><span class="cover-name">[اسم الإصدار]</span></div>
           <h3>[اسم الإصدار الأول]</h3>
-          <p>[١٤٤٦هـ] · [عدد المقاطع] مقطع</p>
-          <div class="release-actions"><a href="#" class="btn btn-small">استماع</a><a href="#" class="btn btn-small btn-ghost">تحميل</a></div>
+          <p>[١٤٤٦هـ] · [عدد] مقطع</p>
+          <div class="release-actions"><a href="#" class="btn">استماع</a><a href="#" class="btn btn-ghost">تحميل</a></div>
         </article>
         <article class="release">
-          <div class="cover c2"><span>[غلاف]</span></div>
+          <div class="cover c2"><span class="cover-name">[اسم الإصدار]</span></div>
           <h3>[اسم الإصدار الثاني]</h3>
-          <p>[١٤٤٥هـ] · [عدد المقاطع] مقطع</p>
-          <div class="release-actions"><a href="#" class="btn btn-small">استماع</a><a href="#" class="btn btn-small btn-ghost">تحميل</a></div>
+          <p>[١٤٤٥هـ] · [عدد] مقطع</p>
+          <div class="release-actions"><a href="#" class="btn">استماع</a><a href="#" class="btn btn-ghost">تحميل</a></div>
         </article>
         <article class="release">
-          <div class="cover c3"><span>[غلاف]</span></div>
+          <div class="cover c3"><span class="cover-name">[اسم الإصدار]</span></div>
           <h3>[اسم الإصدار الثالث]</h3>
-          <p>[١٤٤٤هـ] · [عدد المقاطع] مقطع</p>
-          <div class="release-actions"><a href="#" class="btn btn-small">استماع</a><a href="#" class="btn btn-small btn-ghost">تحميل</a></div>
+          <p>[١٤٤٤هـ] · [عدد] مقطع</p>
+          <div class="release-actions"><a href="#" class="btn">استماع</a><a href="#" class="btn btn-ghost">تحميل</a></div>
         </article>
         <article class="release">
-          <div class="cover c4"><span>[غلاف]</span></div>
+          <div class="cover c4"><span class="cover-name">[اسم الإصدار]</span></div>
           <h3>[اسم الإصدار الرابع]</h3>
-          <p>[١٤٤٣هـ] · [عدد المقاطع] مقطع</p>
-          <div class="release-actions"><a href="#" class="btn btn-small">استماع</a><a href="#" class="btn btn-small btn-ghost">تحميل</a></div>
+          <p>[١٤٤٣هـ] · [عدد] مقطع</p>
+          <div class="release-actions"><a href="#" class="btn">استماع</a><a href="#" class="btn btn-ghost">تحميل</a></div>
         </article>
       </div>
     </div>
   </section>
 
   <footer class="site-footer">
-    <div class="container footer-row">
-      <p>© الموقع الرسمي للشيخ فيصل الهاجري</p>
-      <div class="socials"><a href="#">يوتيوب</a><a href="#">إكس</a><a href="#">تيليجرام</a><a href="#">ساوندكلاود</a></div>
+    <div class="container">
+      <p>© الموقع الرسمي لتلاوات الشيخ فيصل الهاجري</p>
     </div>
   </footer>
 
-  <!-- ===== مشغّل ثابت أسفل الصفحة ===== -->
+  <!-- ===== المشغّل ===== -->
   <div class="player" id="player" hidden>
     <div class="container player-row">
-      <button class="play" id="player-toggle">❚❚</button>
+      <button class="play" id="player-toggle" aria-label="إيقاف مؤقت">❚❚</button>
       <div class="info"><strong id="player-title">—</strong><span id="player-sub">—</span></div>
       <div class="bar"><span id="player-progress"></span></div>
     </div>
   </div>
+
+  <!-- ===== شريط التنقّل السفلي (للجوال) ===== -->
+  <nav class="bottom-nav">
+    <a href="#home" class="active">
+      <svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg><span>الرئيسية</span>
+    </a>
+    <a href="#ramadan">
+      <svg viewBox="0 0 24 24"><path d="M15 3a9 9 0 1 0 6 15A7.5 7.5 0 0 1 15 3z"/></svg><span>رمضان</span>
+    </a>
+    <a href="#prayers">
+      <svg viewBox="0 0 24 24"><path d="M6 13a6 6 0 0 1 12 0v8H6zM12 2v3M3 21h18"/></svg><span>الفروض</span>
+    </a>
+    <a href="#releases">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.5"/></svg><span>الإصدارات</span>
+    </a>
+    <a href="#latest">
+      <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span>المفضلة</span>
+    </a>
+  </nav>
 
   <script src="script.js"></script>
 </body>
