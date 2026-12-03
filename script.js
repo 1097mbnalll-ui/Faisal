@@ -1,67 +1,40 @@
-// ===== تصفية تلاوات الفروض =====
-document.querySelectorAll('.tabs[data-group]').forEach(tabs => {
-  const list = document.querySelector(`[data-list="${tabs.dataset.group}"]`);
-  tabs.querySelectorAll('.tab').forEach(tab => {
-    tab.addEventListener('click', () => {
-      tabs.querySelectorAll('.tab').forEach(t => t.classList.remove('on'));
-      tab.classList.add('on');
-      const f = tab.dataset.filter;
-      list.querySelectorAll('[data-type]').forEach(item => {
-        item.style.display = f === 'all' || item.dataset.type === f ? '' : 'none';
-      });
-    });
+// التبويبات: يظهر قسم واحد في كل مرة
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab, .panel').forEach(el => el.classList.remove('on'));
+    tab.classList.add('on');
+    document.getElementById(tab.dataset.tab).classList.add('on');
   });
 });
 
-// ===== مشغّل تجريبي (تُربط ملفات الصوت لاحقًا) =====
-const $ = id => document.getElementById(id);
-const mini = $('mini'), wave = $('wave'), disc = $('disc'), mainPlay = $('main-play');
-const PLAY = '<path d="M8 6l10 6-10 6z"/>';
-const PAUSE = '<path d="M8 5h3v14H8zM13 5h3v14h-3z"/>';
-let timer = null, pct = 0, playing = false;
+// تصفية الفروض حسب الصلاة
+document.getElementById('prayer-filter').addEventListener('change', e => {
+  document.querySelectorAll('#prayers .item').forEach(item => {
+    item.hidden = e.target.value !== 'all' && item.dataset.type !== e.target.value;
+  });
+});
 
-function render() {
-  wave.classList.toggle('on', playing);
-  mainPlay.querySelector('svg').innerHTML = playing ? PAUSE : PLAY;
-  $('mini-toggle').textContent = playing ? '❚❚' : '▶';
-}
-function tick() {
-  pct = (pct + 0.4) % 100;
-  $('mini-progress').style.width = pct + '%';
-  disc.style.setProperty('--p', pct);
-}
+// مشغّل تجريبي (تُربط ملفات الصوت لاحقًا)
+const player = document.getElementById('player');
+const playerBtn = document.getElementById('player-btn');
+let current = null;
+
 function setPlaying(on) {
-  playing = on;
-  clearInterval(timer);
-  if (on) timer = setInterval(tick, 400);
-  render();
-}
-function load(title, sub) {
-  $('now-title').textContent = $('mini-title').textContent = title;
-  $('now-sub').textContent = $('mini-sub').textContent = sub;
-  mini.hidden = false;
-  pct = 0;
-  setPlaying(true);
+  playerBtn.classList.toggle('playing', on);
+  current?.querySelector('.play').classList.toggle('playing', on);
 }
 
-document.querySelectorAll('.row .pl').forEach(btn => {
-  btn.addEventListener('click', e => {
-    e.preventDefault();
-    const row = btn.closest('.row');
-    document.querySelectorAll('.row.playing').forEach(r => r.classList.remove('playing'));
-    row.classList.add('playing');
-    load(row.dataset.title, row.dataset.sub || '');
+document.querySelectorAll('.item .play').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.item');
+    if (item === current) return setPlaying(!btn.classList.contains('playing'));
+    if (current) { current.classList.remove('active'); current.querySelector('.play').classList.remove('playing'); }
+    current = item;
+    item.classList.add('active');
+    document.getElementById('player-title').textContent = item.querySelector('strong').textContent;
+    document.getElementById('player-sub').textContent = item.querySelector('small').textContent;
+    player.hidden = false;
+    setPlaying(true);
   });
 });
-mainPlay.addEventListener('click', () => { mini.hidden = false; setPlaying(!playing); });
-$('mini-toggle').addEventListener('click', () => setPlaying(!playing));
-
-// ===== تمييز القسم الحالي =====
-const navs = document.querySelectorAll('.seg a, .tabbar a');
-const io = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (!e.isIntersecting) return;
-    navs.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
-  });
-}, { rootMargin: '-40% 0px -55% 0px' });
-['home', 'ramadan', 'prayers', 'releases'].forEach(id => io.observe($(id)));
+playerBtn.addEventListener('click', () => setPlaying(!playerBtn.classList.contains('playing')));
