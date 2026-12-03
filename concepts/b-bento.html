@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فكرة ب — شبكة بينتو</title>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Readex Pro",sans-serif;background:#eef6fb;color:#0b2533;padding:1rem}
+nav{display:flex;justify-content:space-between;align-items:center;max-width:1180px;margin:0 auto 1rem;padding:.4rem .4rem}
+.logo{font-weight:700}.links{display:flex;gap:.4rem}.links a{padding:.5rem 1rem;border-radius:12px;background:#fff;font-size:.85rem}
+.grid{max-width:1180px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;gap:1rem}
+.t{border-radius:28px;background:#fff;padding:1.5rem;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.t small{color:#6a8796;font-size:.8rem}.t h3{font-weight:600;font-size:1.3rem}
+.hero{grid-column:span 2;grid-row:span 2;background:linear-gradient(150deg,#bfeaff,#6cc8f2 60%,#3aa9e0);color:#062636}
+.hero h1{font-size:clamp(2.6rem,6vw,4.4rem);font-weight:700;line-height:1.05}
+.hero .k{font-size:.85rem;opacity:.75}
+.hero .btn{align-self:flex-start;background:#062636;color:#fff;padding:.8rem 1.3rem;border-radius:16px;font-size:.9rem}
+.hero::after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;border:40px solid rgba(255,255,255,.25);left:-90px;bottom:-120px}
+.ram{grid-row:span 2;background:#0b2533;color:#fff}
+.ram .moon{font-size:5rem;line-height:1;color:#7fd6ff}
+.ram .big{font-size:3rem;font-weight:700;color:#7fd6ff;line-height:1}
+.ram small{color:#9ab7c6}
+.chips{display:flex;gap:.4rem;flex-wrap:wrap}.chips span{background:#e4f4fc;color:#1a7fae;padding:.35rem .8rem;border-radius:10px;font-size:.8rem}
+.rel{background:#dff2fb}
+.stack{position:relative;height:70px}.stack i{position:absolute;width:62px;height:62px;border-radius:14px;top:0;box-shadow:0 8px 18px -8px rgba(0,0,0,.3)}
+.stack i:nth-child(1){right:0;background:linear-gradient(135deg,#9fe0ff,#3aa9e0)}
+.stack i:nth-child(2){right:34px;background:linear-gradient(135deg,#0b2533,#2d6f91)}
+.stack i:nth-child(3){right:68px;background:linear-gradient(135deg,#e8f7ff,#9fd7f1)}
+.latest{grid-column:span 2}
+.row{display:flex;align-items:center;gap:.8rem}.row+.row{margin-top:.6rem}
+.pl{width:38px;height:38px;border-radius:12px;background:#0b2533;color:#7fd6ff;display:grid;place-items:center;font-size:.8rem;flex:none}
+.row div{flex:1}.row strong{display:block;font-weight:400;font-size:.95rem}
+.arrow{position:absolute;top:1.2rem;left:1.2rem;width:34px;height:34px;border-radius:50%;background:rgba(127,214,255,.18);display:grid;place-items:center;font-size:.9rem}
+@media(max-width:760px){.links{display:none}.grid{grid-template-columns:1fr 1fr;grid-auto-rows:150px;gap:.7rem}
+.hero{grid-column:span 2}.ram{grid-row:span 2}.latest{grid-column:span 2;grid-row:span 1}.t{padding:1.1rem;border-radius:24px}.ram .moon{font-size:3.4rem}}
+</style></head><body>
+<nav><span class="logo">فيصل الهاجري</span><div class="links"><a>رمضان</a><a>الفروض</a><a>الإصدارات</a></div><span>⌕</span></nav>
+<div class="grid">
+  <div class="t hero"><span class="k">تلاوات فضيلة الشيخ</span><h1>فيصل<br>الهاجري</h1><a class="btn">▶ استمع لآخر تلاوة</a></div>
+  <div class="t ram"><span class="arrow">↖</span><div class="moon">☾</div><div><div class="big">٣٠</div><h3>تلاوات رمضان</h3><small>التراويح والقيام</small></div></div>
+  <div class="t"><span class="arrow">↖</span><h3>تلاوات الفروض</h3><div class="chips"><span>الفجر</span><span>المغرب</span><span>العشاء</span></div></div>
+  <div class="t rel"><span class="arrow">↖</span><div class="stack"><i></i><i></i><i></i></div><div><h3>الإصدارات</h3><small>٦ إصدارات</small></div></div>
+  <div class="t latest"><small>آخر الإضافات</small>
+    <div class="row"><span class="pl">▶</span><div><strong>سورة البقرة</strong><small>التراويح · الليلة الأولى</small></div><small>32:15</small></div>
+    <div class="row"><span class="pl">▶</span><div><strong>سورة [—]</strong><small>صلاة الفجر</small></div><small>06:40</small></div>
+  </div>
+</div>
+</body></html>
