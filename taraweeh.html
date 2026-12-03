@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="teal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>التراويح | تلاوات القارئ فيصل بن محمد الهاجري</title>
+  <meta name="description" content="تلاوات صلاة التراويح للقارئ فيصل بن محمد الهاجري، مرتبة حسب السنة والليلة." />
+  <meta name="theme-color" content="#fafcfc" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Readex+Pro:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="taraweeh">
+  <div class="pattern small" aria-hidden="true"></div>
+
+  <header class="page-head">
+    <a href="index.html" class="back" id="back" aria-label="رجوع"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
+    <h1 class="page-title" id="page-title">التراويح</h1>
+    <span class="back-spacer"></span>
+  </header>
+
+  <main class="app inner">
+    <section class="intro t-taraweeh">
+      <svg class="intro-ic" viewBox="0 0 48 48"><path d="M30 6a18 18 0 1 0 12 30A15 15 0 0 1 30 6z"/><path class="fill" d="M36 10l1.5 3.5L41 15l-3.5 1.5L36 20l-1.5-3.5L31 15l3.5-1.5z"/></svg>
+      <div><h2>تلاوات التراويح</h2><small id="summary"></small></div>
+    </section>
+    <div class="chips" id="years"></div>
+    <ul class="tracks" id="list"></ul>
+  </main>
+
+  <!-- ===== الشريط السفلي العائم ===== -->
+  <nav class="dock">
+    <div class="dock-pill">
+      <a href="index.html">
+        <svg viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5v9h-5v-5.5H9V20H4z"/></svg>الرئيسية
+      </a>
+      <a href="#">
+        <svg viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19h14"/></svg>تحميلاتي
+      </a>
+      <a href="#">
+        <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>المفضلة
+      </a>
+    </div>
+  </nav>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

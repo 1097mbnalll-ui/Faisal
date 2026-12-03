@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Readex+Pro:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body data-page="home">
   <div class="pattern" aria-hidden="true"></div>
 
   <main class="app">
@@ -36,15 +36,15 @@
 
     <!-- ===== الأقسام: التراويح والفروض (طولي) + الإصدارات (عرضي) ===== -->
     <section class="tiles">
-      <a href="#" class="tile tall t-taraweeh">
+      <a href="taraweeh.html" class="tile tall t-taraweeh">
         <svg class="tile-ic" viewBox="0 0 48 48"><path d="M30 6a18 18 0 1 0 12 30A15 15 0 0 1 30 6z"/><path class="fill" d="M36 10l1.5 3.5L41 15l-3.5 1.5L36 20l-1.5-3.5L31 15l3.5-1.5z"/></svg>
         <div>
           <h2>التراويح</h2>
-          <small>[٠٠] ليلة · [٠] سنوات</small>
+          <small id="count-taraweeh"></small>
         </div>
         <span class="go">←</span>
       </a>
-      <a href="#" class="tile tall t-prayers">
+      <a href="prayers.html" class="tile tall t-prayers">
         <svg class="tile-ic" viewBox="0 0 48 48"><path d="M24 5c0 3-3 4-3 7h6c0-3-3-4-3-7zM13 27a11 11 0 0 1 22 0v15H13z"/><path d="M7 42V30M41 42V30M4 42h40M20 42v-7a4 4 0 0 1 8 0v7"/></svg>
         <div>
           <h2>الفروض</h2>
@@ -52,11 +52,11 @@
         </div>
         <span class="go">←</span>
       </a>
-      <a href="#" class="tile wide t-releases">
+      <a href="releases.html" class="tile wide t-releases">
         <div class="stack"><i></i><i></i><i></i></div>
         <div>
           <h2>الإصدارات</h2>
-          <small>[٠] إصدارات</small>
+          <small id="count-releases"></small>
         </div>
         <span class="go">←</span>
       </a>
@@ -70,7 +70,7 @@
   <!-- ===== الشريط السفلي العائم ===== -->
   <nav class="dock">
     <div class="dock-pill">
-      <a href="#" class="on">
+      <a href="index.html" class="on">
         <svg viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5v9h-5v-5.5H9V20H4z"/></svg>الرئيسية
       </a>
       <a href="#">
@@ -82,6 +82,7 @@
     </div>
   </nav>
 
-  <script src="script.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
