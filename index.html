@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="teal">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>الشيخ فيصل الهاجري | التلاوات</title>
   <meta name="description" content="تلاوات الشيخ فيصل الهاجري: تلاوات الفروض، التراويح، والإصدارات." />
-  <meta name="theme-color" content="#f7fbfd" />
+  <meta name="theme-color" content="#fafcfc" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Readex+Pro:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -35,53 +35,32 @@
       <button class="resume-play" id="resume-play" aria-label="تشغيل"></button>
     </section>
 
-    <!-- ===== مقترح لهذا الوقت ===== -->
-    <section class="block">
-      <div class="block-head">
-        <h2>مقترح لهذا الوقت</h2>
-        <span class="accent" id="time-label">بعد العشاء</span>
-      </div>
-      <div class="row-scroll">
-        <a href="#" class="sug sug-main"><small id="sug-tag">قبل النوم</small><strong>سورة الملك</strong><span>[١٤٤٢] · [٦] د</span></a>
-        <a href="#" class="sug"><small></small><strong>[اسم التلاوة]</strong><span>[١٤٤٥] · [٥] د</span></a>
-        <a href="#" class="sug"><small></small><strong>[اسم التلاوة]</strong><span>[١٤٤٥] · [٧] د</span></a>
-      </div>
-    </section>
-
-    <!-- ===== الفروض ===== -->
-    <section class="block">
-      <div class="block-head"><h2>الفروض</h2><a href="#" class="accent">الكل</a></div>
-      <div class="row-scroll years">
-        <a href="#" class="year"><strong>١٤٤٦</strong><span>[٠٠] صلاة</span></a>
-        <a href="#" class="year"><strong>١٤٤٥</strong><span>[٠٠] صلاة</span></a>
-        <a href="#" class="year"><strong>١٤٤٤</strong><span>[٠٠] صلاة</span></a>
-        <a href="#" class="year"><strong>١٤٤٣</strong><span>[٠٠] صلاة</span></a>
-        <a href="#" class="year"><strong>١٤٤٢</strong><span>[٠٠] صلاة</span></a>
-        <a href="#" class="year"><strong>١٤٤١</strong><span>[٠٠] صلاة</span></a>
-      </div>
-    </section>
-
-    <!-- ===== التراويح ===== -->
-    <section class="block">
-      <div class="block-head"><h2>التراويح</h2><a href="#" class="accent">الكل</a></div>
-      <div class="row-scroll years">
-        <a href="#" class="year"><strong>١٤٤٦</strong><span>[٠٠] ليلة</span></a>
-        <a href="#" class="year"><strong>١٤٤٥</strong><span>[٠٠] ليلة</span></a>
-        <a href="#" class="year"><strong>١٤٤٤</strong><span>[٠٠] ليلة</span></a>
-        <a href="#" class="year"><strong>١٤٤٣</strong><span>[٠٠] ليلة</span></a>
-        <a href="#" class="year"><strong>١٤٤٢</strong><span>[٠٠] ليلة</span></a>
-        <a href="#" class="year"><strong>١٤٤١</strong><span>[٠٠] ليلة</span></a>
-      </div>
-    </section>
-
-    <!-- ===== الإصدارات ===== -->
-    <section class="block">
-      <div class="block-head"><h2>الإصدارات</h2><a href="#" class="accent">الكل</a></div>
-      <div class="row-scroll">
-        <a href="#" class="rel"><div class="cover c1"><strong>[اسم الإصدار]</strong></div><span>[١٤٤٥]هـ · [٠٠] د</span></a>
-        <a href="#" class="rel"><div class="cover c2"><strong>[اسم الإصدار]</strong></div><span>[١٤٤٣]هـ · [٠٠] د</span></a>
-        <a href="#" class="rel"><div class="cover c3"><strong>[اسم الإصدار]</strong></div><span>[١٤٤٠]هـ · [٠٠] د</span></a>
-      </div>
+    <!-- ===== الأقسام: التراويح والفروض (طولي) + الإصدارات (عرضي) ===== -->
+    <section class="tiles">
+      <a href="#" class="tile tall t-taraweeh">
+        <svg class="tile-ic" viewBox="0 0 48 48"><path d="M30 6a18 18 0 1 0 12 30A15 15 0 0 1 30 6z"/><path class="fill" d="M36 10l1.5 3.5L41 15l-3.5 1.5L36 20l-1.5-3.5L31 15l3.5-1.5z"/></svg>
+        <div>
+          <h2>التراويح</h2>
+          <small>[٠٠] ليلة · [٠] سنوات</small>
+        </div>
+        <span class="go">←</span>
+      </a>
+      <a href="#" class="tile tall t-prayers">
+        <svg class="tile-ic" viewBox="0 0 48 48"><path d="M24 5c0 3-3 4-3 7h6c0-3-3-4-3-7zM13 27a11 11 0 0 1 22 0v15H13z"/><path d="M7 42V30M41 42V30M4 42h40M20 42v-7a4 4 0 0 1 8 0v7"/></svg>
+        <div>
+          <h2>الفروض</h2>
+          <small>الفجر · المغرب · العشاء</small>
+        </div>
+        <span class="go">←</span>
+      </a>
+      <a href="#" class="tile wide t-releases">
+        <div class="stack"><i></i><i></i><i></i></div>
+        <div>
+          <h2>الإصدارات</h2>
+          <small>[٠] إصدارات</small>
+        </div>
+        <span class="go">←</span>
+      </a>
     </section>
 
     <footer class="foot">
@@ -93,10 +72,10 @@
   <nav class="dock">
     <div class="dock-pill">
       <a href="#" class="on">
-        <svg viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5v9h-5v-5.5H9V20H4z"/></svg>استمع
+        <svg viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5v9h-5v-5.5H9V20H4z"/></svg>الرئيسية
       </a>
       <a href="#">
-        <svg viewBox="0 0 24 24"><path d="M5 4v16M10 4v16M15 4.5l4 15"/></svg>مكتبتي
+        <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>المفضلة
       </a>
     </div>
     <button class="dock-search" aria-label="بحث">

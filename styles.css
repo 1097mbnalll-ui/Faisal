@@ -32,7 +32,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
           mask-image: linear-gradient(#000 30%, transparent);
 }
 .pattern::before {
-  content: ""; position: absolute; inset: 0; background: var(--sky); opacity: .14;
+  content: ""; position: absolute; inset: 0; background: var(--sky); opacity: .1;
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23000' stroke-width='1'%3E%3Cpath d='M36 4l9 23 23 9-23 9-9 23-9-23-23-9 23-9z'/%3E%3Crect x='22' y='22' width='28' height='28' transform='rotate(45 36 36)'/%3E%3C/g%3E%3C/svg%3E") repeat;
           mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23000' stroke-width='1'%3E%3Cpath d='M36 4l9 23 23 9-23 9-9 23-9-23-23-9 23-9z'/%3E%3Crect x='22' y='22' width='28' height='28' transform='rotate(45 36 36)'/%3E%3C/g%3E%3C/svg%3E") repeat;
 }
@@ -156,6 +156,9 @@ h2 { font-size: 1.15rem; font-weight: 600; }
   --on-hero: #f4e6bd; --play-bg: #f4e6bd; --play-fg: #0a6563;
   --photo-a: #cdeceb; --photo-b: #5fb7b4;
 }
+[data-theme="teal"] h1 { background-image: linear-gradient(180deg, #d4b061, #a97e2c); }
+[data-theme="teal"] .ring { background: linear-gradient(145deg, #e3c77d, #a97e2c); }
+[data-theme="teal"] .accent { color: #a97e2c; }
 [data-theme="baby"] {          /* سماوي هادئ مع رملي */
   --ink: #23323a; --muted: #93a2aa; --sky: #6aaed0; --sky-d: #4a8fb2; --sky-l: #eaf4f9;
   --card: #f4f2ee; --bg: #fdfcfa; --hero-a: #d9ecf6; --hero-b: #bcdcee;
@@ -168,3 +171,43 @@ h2 { font-size: 1.15rem; font-weight: 600; }
   --on-hero: #1a1408; --play-bg: #1a1408; --play-fg: #d9b46a;
   --photo-a: #3a3326; --photo-b: #8a6f3c;
 }
+
+/* ===== بطاقات الأقسام ===== */
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-top: 1rem; }
+.tile {
+  position: relative; border-radius: 22px; padding: 1.1rem; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: space-between;
+  transition: transform .2s;
+}
+.tile:hover { transform: translateY(-3px); }
+.tile h2 { font-size: 1.2rem; font-weight: 600; }
+.tile small { font-size: .74rem; color: var(--muted); }
+.tile .go {
+  position: absolute; top: 1rem; left: 1rem; width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center; font-size: .85rem;
+  background: color-mix(in srgb, var(--sky) 12%, transparent); color: var(--sky-d);
+}
+.tile-ic { width: 46px; height: 46px; stroke-width: 1.5; color: var(--sky); }
+.tile-ic .fill { fill: #c9a24d; stroke: none; }
+
+/* طولي */
+.tall { aspect-ratio: 3 / 4; }
+.t-taraweeh {
+  background: linear-gradient(160deg, var(--hero-a), var(--hero-b)); color: var(--on-hero);
+}
+.t-taraweeh small { color: color-mix(in srgb, var(--on-hero) 75%, transparent); }
+.t-taraweeh .tile-ic { color: var(--on-hero); }
+.t-taraweeh .go { background: color-mix(in srgb, var(--on-hero) 18%, transparent); color: var(--on-hero); }
+.t-prayers { background: var(--sky-l); border: 1px solid color-mix(in srgb, var(--sky) 15%, transparent); }
+
+/* عرضي */
+.wide {
+  grid-column: 1 / -1; min-height: 112px;
+  flex-direction: row; align-items: center; justify-content: flex-start; gap: 1.1rem;
+  background: var(--card);
+}
+.wide .stack { position: relative; width: 92px; height: 58px; flex: none; }
+.wide .stack i { position: absolute; top: 0; width: 56px; height: 56px; border-radius: 12px; border: 2px solid var(--bg); box-shadow: 0 6px 14px -6px rgba(0,0,0,.3); }
+.wide .stack i:nth-child(1) { right: 0; background: linear-gradient(135deg, var(--hero-a), var(--hero-b)); }
+.wide .stack i:nth-child(2) { right: 18px; background: linear-gradient(135deg, #e9d49a, #b8903f); }
+.wide .stack i:nth-child(3) { right: 36px; background: linear-gradient(135deg, var(--photo-a), var(--photo-b)); }
